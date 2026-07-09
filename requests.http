@@ -1,0 +1,44 @@
+### Health
+GET http://localhost:4000/api/health
+
+### Listar tareas
+GET http://localhost:4000/api/tareas
+
+### Filtrar por estado
+GET http://localhost:4000/api/tareas?estado=pendiente
+
+### Obtener tarea por id
+GET http://localhost:4000/api/tareas/1
+
+### Crear tarea
+POST http://localhost:4000/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Nueva tarea desde REST Client",
+  "descripcion": "Tarea creada para probar POST.",
+  "estado": "pendiente",
+  "fecha_limite": "2026-07-20"
+}
+
+### Reemplazar tarea completa
+PUT http://localhost:4000/api/tareas/1
+Content-Type: application/json
+
+{
+  "titulo": "Tarea reemplazada con PUT",
+  "descripcion": "Todos los campos fueron reemplazados.",
+  "estado": "en_progreso",
+  "fecha_limite": "2026-07-25"
+}
+
+### Actualizar solo estado
+PATCH http://localhost:4000/api/tareas/1/estado
+Content-Type: application/json
+
+{
+  "estado": "completada"
+}
+
+### Eliminar tarea
+DELETE http://localhost:4000/api/tareas/1

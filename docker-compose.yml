@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: api_tareas_swagger_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: tareas_db
+      MYSQL_USER: tareas_user
+      MYSQL_PASSWORD: tareas_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - tareas_mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u tareas_user -ptareas_pass --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  tareas_mysql_data:
